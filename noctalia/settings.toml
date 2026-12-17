@@ -1,32 +1,39 @@
-config_version = 15
+config_version = 20
 
-[bar.default]
-end = [
-    "media",
-    "nix-monitor",
-    "weather",
-    "tray",
-    "clipboard",
-    "network",
-    "bluetooth",
-    "output_volume",
-    "input_volume",
-    "brightness",
-    "battery",
-    "control-center",
-    "notifications",
-    "session"
-]
-font_family = "JetBrainsMono Nerd Font Propo"
-margin_edge = 10
-margin_ends = 10
-radius = 10
-thickness = 28
-widget_spacing = 8
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    end = [
+        "media",
+        "weather",
+        "tray",
+        "clipboard",
+        "network",
+        "bluetooth",
+        "bar",
+        "output_volume",
+        "input_volume",
+        "brightness",
+        "battery",
+        "control-center",
+        "notifications",
+        "session"
+    ]
+    font_family = "JetBrainsMono Nerd Font Propo"
+    margin_edge = 10
+    margin_ends = 10
+    radius = 10
+    thickness = 28
+    widget_spacing = 8
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
 
 [dock]
 active_monitor_only = true
-background_opacity = 0.84999998100101948
+background_opacity = 0.8499999810010195
 cross_axis_padding = 5
 enabled = false
 icon_size = 40
@@ -46,12 +53,41 @@ address = "Cabudare"
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@HDMI-A-1" ]
+widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "DP-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
     box_height = 196.0
@@ -65,7 +101,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -76,6 +112,8 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -84,13 +122,29 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1" ]
 offset_x = 9
 
 [osd]
-background_opacity = 0.96999997831881046
+background_opacity = 0.9699999783188105
 monitors = [ "HDMI-A-1" ]
 
 [plugins]
-enabled = [ "avivbintangaringga/nix-monitor" ]
+enabled = [ "luzzio/periph-battery" ]
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+    [[plugins.source]]
+    kind = "path"
+    location = "/home/luzzio/dev/noctalia-plugins"
+    name = "local-dev"
 
 [shell]
+avatar_path = "/home/luzzio/Documentos/YT/Social Media/New pfp and banner (last ones frfr)/New pfp (last one frfr).png"
 polkit_agent = true
 
     [shell.panel]
@@ -101,14 +155,29 @@ polkit_agent = true
     close_on_copy = false
 
 [theme]
-builtin = "Ayu"
+builtin = "Gruvbox"
 community_palette = "Catppuccin Mocha Mauve-Lavender"
+mode = "dark"
 source = "community"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "hyprland", "kcolorscheme", "mango", "niri", "qt", "umbriel" ]
-    community_ids = [ "pywalfox", "zen-browser", "libreoffice", "vscode", "zellij", "hyprtoolkit", "bat", "fzf", "lazygit" ]
+    builtin_ids = [
+        "btop",
+        "foot",
+        "gtk3",
+        "gtk4",
+        "hyprland",
+        "kcolorscheme",
+        "kitty",
+        "luciole",
+        "mango",
+        "niri",
+        "qt",
+        "sway",
+        "umbriel"
+    ]
+    community_ids = [ "pywalfox", "zen-browser", "vscode", "zellij", "hyprtoolkit", "bat", "fzf", "lazygit" ]
 
 [wallpaper]
 directory = "/home/luzzio/dotfiles/wallpapers"
@@ -122,20 +191,21 @@ directory = "/home/luzzio/dotfiles/wallpapers"
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/luzzio/dotfiles/wallpapers/juri-han-catppuccin-mocha.jpg"
 
+[widget.bar]
+type = "luzzio/periph-battery:bar"
+
 [widget.clock]
 format = "{:%I:%M %p}"
 
 [widget.media]
 capsule = true
+hide_when_idle = true
 hide_when_no_media = true
+max_length = 110
+min_length = 40
 
 [widget.network]
 show_label = false
-
-[widget.nix-monitor]
-colorize_glyph = false
-type = "avivbintangaringga/nix-monitor:nix-monitor"
-up_to_date_glyph = "circle-check"
 
 [widget.weather]
 show_condition = false
