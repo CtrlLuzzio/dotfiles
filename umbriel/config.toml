@@ -5,6 +5,7 @@
 # ============================================================================
 [include.optional]
 files = [
+  "colors.toml",
   "noctalia.toml",
 ]
 
@@ -19,6 +20,7 @@ xwayland_xsettings = true
 show_cheatsheet = false
 focus_on_activate = false
 attach_modal_dialogs = true
+xwayland_primary_output = "DP-2"
 
 autostart = [
   "noctalia",
@@ -53,6 +55,17 @@ scale = 1.0
 transform = "normal"
 direct_scanout = true
 tearing = true
+vrr = "disabled"
+
+[output.DP-2]
+mode = "1920x1080@240"
+position = [1920, 0]
+scale = 1.0
+transform = "normal"
+direct_scanout = true
+tearing = true
+focus_at_startup = true
+vrr = "fullscreen"
 
 # ============================================================================
 # INPUT, CURSOR Y FOCO (docs.noctalia.dev/umbriel/input/)
@@ -66,12 +79,12 @@ variant = "altgr-intl"
 numlock_toggle = true
 
 [input.cursor]
-theme = "Bibata-Modern-Ice"
+# theme = "Bibata-Modern-Ice"
 size = 22
 follows_focus = true
 
 [input.focus]
-follows_mouse = true
+follows_mouse = "always"
 follows_mouse_max_scroll = 0.40
 
 # ============================================================================
@@ -97,12 +110,7 @@ bottom = 5
 # APARIENCIA, SOMBRAS Y BLUR (docs.noctalia.dev/umbriel/appearance/)
 # ============================================================================
 [colors]
-insert_hint = "#cba6f780"
 shadow = "#11111bee"
-
-[colors.border]
-focused = "#cba6f7"
-unfocused = "#1e1e2e"
 
 [appearance]
 prefer_no_csd = true
@@ -154,6 +162,16 @@ confine_pointer = true
 match.app_id = "^(com[.]obsproject[.]Studio|obs)$"
 background_render = true
 
+[[window_rule]]
+match.content_type = "game"
+confine_pointer = true
+background_render = true
+
+[[window_rule]]
+match.app_id = "^steam_app_"
+confine_pointer = true
+background_render = true
+
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
 blur = true
@@ -165,28 +183,28 @@ blur_optimized = false
 # ============================================================================
 [keybinds]
 # Aplicaciones y paneles de Noctalia
-"Mod+Return" = "spawn:foot"
-"Mod+B" = "spawn:zen-browser"
-"Mod+E" = "spawn:nautilus"
-"Mod" = { action = "spawn:noctalia msg panel-toggle launcher", repeat = false }
-"Mod+D" = { action = "spawn:noctalia msg panel-toggle launcher", repeat = false }
-"Mod+Space" = { action = "spawn:noctalia msg panel-toggle launcher", repeat = false }
-"Mod+S" = { action = "spawn:noctalia msg panel-toggle control-center", repeat = false }
-"Mod+Shift+Comma" = { action = "spawn:noctalia msg settings-toggle", repeat = false }
-"Alt+Tab" = { action = "spawn:noctalia msg window-switcher", repeat = false }
-"Mod+V" = { action = "spawn:noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Return" = "spawn foot"
+"Mod+B" = "spawn waterfox"
+"Mod+E" = "spawn luciole"
+"Mod" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Shift+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 
 # Multimedia y Control de Sistema
-"XF86AudioRaiseVolume" = { action = "spawn:noctalia msg volume-up", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn:noctalia msg volume-down", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn:noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioMicMute" = { action = "spawn:wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
-"XF86AudioPlay" = { action = "spawn:noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioStop" = { action = "spawn:playerctl stop", allow_when_locked = true, repeat = false }
-"XF86AudioPrev" = { action = "spawn:noctalia msg media previous", allow_when_locked = true }
-"XF86AudioNext" = { action = "spawn:noctalia msg media next", allow_when_locked = true }
-"XF86MonBrightnessUp" = { action = "spawn:noctalia msg brightness-up", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn:noctalia msg brightness-down", allow_when_locked = true }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioStop" = { action = "spawn playerctl stop", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 # Sesión y Ventanas
 "Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
@@ -230,7 +248,6 @@ blur_optimized = false
 "Mod+Ctrl+L" = "output-focus-right"
 "Mod+Ctrl+J" = "output-focus-down"
 "Mod+Ctrl+K" = "output-focus-up"
-
 "Ctrl+Alt+Left" = "window-move-to-output-left"
 "Ctrl+Alt+Right" = "window-move-to-output-right"
 "Ctrl+Alt+Down" = "window-move-to-output-down"
@@ -246,12 +263,10 @@ blur_optimized = false
 "Mod+U" = "workspace-next"
 "Mod+I" = "workspace-previous"
 "Mod+Tab" = "workspace-focus-last"
-
 "Mod+Shift+Page_Down" = "column-move-to-workspace-next"
 "Mod+Shift+Page_Up" = "column-move-to-workspace-previous"
 "Mod+Shift+U" = "column-move-to-workspace-next"
 "Mod+Shift+I" = "column-move-to-workspace-previous"
-
 "Mod+Ctrl+Page_Down" = "workspace-move-down"
 "Mod+Ctrl+Page_Up" = "workspace-move-up"
 "Mod+Ctrl+U" = "workspace-move-down"
@@ -262,59 +277,62 @@ blur_optimized = false
 "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 "Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
 "Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
-
 "Mod+WheelRight" = "window-focus-right"
 "Mod+WheelLeft" = "window-focus-left"
 "Mod+Ctrl+WheelRight" = "column-move-right"
 "Mod+Ctrl+WheelLeft" = "column-move-left"
 
-# Workspaces fijos 1 al 9
-"Mod+1" = "workspace-switch:1"
-"Mod+2" = "workspace-switch:2"
-"Mod+3" = "workspace-switch:3"
-"Mod+4" = "workspace-switch:4"
-"Mod+5" = "workspace-switch:5"
-"Mod+6" = "workspace-switch:6"
-"Mod+7" = "workspace-switch:7"
-"Mod+8" = "workspace-switch:8"
-"Mod+9" = "workspace-switch:9"
+# Workspaces por posición (1 al 10)
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+0" = "workspace-switch --index 10"
 
-"Alt+1" = "column-move-to-workspace:1"
-"Alt+2" = "column-move-to-workspace:2"
-"Alt+3" = "column-move-to-workspace:3"
-"Alt+4" = "column-move-to-workspace:4"
-"Alt+5" = "column-move-to-workspace:5"
-"Alt+6" = "column-move-to-workspace:6"
-"Alt+7" = "column-move-to-workspace:7"
-"Alt+8" = "column-move-to-workspace:8"
-"Alt+9" = "column-move-to-workspace:9"
+"Alt+1" = "column-move-to-workspace --index 1"
+"Alt+2" = "column-move-to-workspace --index 2"
+"Alt+3" = "column-move-to-workspace --index 3"
+"Alt+4" = "column-move-to-workspace --index 4"
+"Alt+5" = "column-move-to-workspace --index 5"
+"Alt+6" = "column-move-to-workspace --index 6"
+"Alt+7" = "column-move-to-workspace --index 7"
+"Alt+8" = "column-move-to-workspace --index 8"
+"Alt+9" = "column-move-to-workspace --index 9"
+"Alt+0" = "column-move-to-workspace --index 10"
 
 # Apilado, pestañas y tamaño de columnas
 "Mod+BracketLeft" = "window-consume-or-expel-left"
 "Mod+BracketRight" = "window-consume-or-expel-right"
-"Mod+Comma" = "window-consume-from-right"
+"Mod+Comma" = "window-consume-left"
 "Mod+Period" = "window-consume-right"
-
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+Ctrl+Shift+R" = "window-cycle-secondary-extent"
-"Mod+Ctrl+R" = "window-set-secondary-extent:1.0"
-
+"Mod+Ctrl+R" = "window-set-secondary-extent 1.0"
 "Alt+A" = "window-toggle-maximize"
 "Alt+F" = "window-toggle-fullscreen"
 "Mod+M" = "window-toggle-maximize-to-edges"
 "Mod+C" = "column-center"
-
-"Mod+Minus" = "window-modify-primary-extent:-0.1"
-"Mod+Equal" = "window-modify-primary-extent:+0.1"
-"Mod+Shift+Minus" = "window-modify-secondary-extent:-0.1"
-"Mod+Shift+Equal" = "window-modify-secondary-extent:+0.1"
-
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
 "Alt+Backslash" = "window-toggle-floating"
 "Mod+Alt+Backslash" = "window-focus-switch-floating"
 "Mod+W" = "column-toggle-tabbed"
 
 # Capturas de pantalla
-"Print" = { action = "spawn:noctalia msg screenshot-region", repeat = false }
-"Ctrl+Print" = { action = "spawn:noctalia msg screenshot-screen", repeat = false }
-"Alt+Print" = { action = "spawn:noctalia msg screenshot-window", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-screen", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+"Alt+Z" = "scratchpad-toggle"
+"Alt+Shift+Z" = "window-toggle-scratchpad"
+"Mod+Alt+Z" = "window-restore-from-scratchpad"

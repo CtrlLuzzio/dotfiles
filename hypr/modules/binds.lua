@@ -1,29 +1,35 @@
 -- https://wiki.hypr.land/Configuring/Basics/Binds/
 local terminal = "foot"
-local fileManager = "nautilus"
+local fileManager = "luciole"
 local ipc = "noctalia msg "
 local menu = ipc .. " panel-toggle launcher"
-local browser = "zen-browser"
+local browser = "waterfox"
 local mainMod = "SUPER"
 local secondaryMod = "ALT"
 local smw = require("plugins.split-monitor-workspaces")
 
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(secondaryMod .. " + backslash", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. "+Space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(secondaryMod .. "+ SHIFT + Return", hl.dsp.layout("togglesplit"))    -- dwindle only
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("~/.config/waybar/scripts/reboot.sh"))
-hl.bind("Print", hl.dsp.exec_cmd("bash -c 'wayfreeze & PID=$!; sleep 0.1; AREA=$(slurp); [ -z \"$AREA\" ] && { kill $PID; exit 1; }; sleep 0.15;exec 3< <(grim -g \"$AREA\" -); kill $PID; satty --filename - <&3; exec 3<&-'"))
+hl.bind(mainMod .. " + R", hl.dsp.layout("colresize +conf"))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.layout("colresize -conf"))
+hl.bind(mainMod .. " + Equal", hl.dsp.layout("colresize +0.1"))
+hl.bind(mainMod .. " + Minus", hl.dsp.layout("colresize -0.1"))
+hl.bind(mainMod .. " + bracketleft", hl.dsp.layout("movewindowto l"))
+hl.bind(mainMod .. " + bracketright", hl.dsp.layout("movewindowto r"))
+hl.bind(mainMod .. " + P", hl.dsp.layout("promote"))
+hl.bind(mainMod .. " + CTRL + H", hl.dsp.layout("swapcol l"))
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.layout("swapcol r"))
+hl.bind("Print", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 hl.bind(mainMod .. "+S", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("change-theme -m"))
-hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("change-wallpaper -m"))
 
 hl.bind(secondaryMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(secondaryMod .. " + A", hl.dsp.window.fullscreen({ mode = 1, action = "toggle" }))
@@ -56,13 +62,15 @@ hl.bind("CTRL + period", hl.dsp.window.move({ workspace = "e+1" }))
 hl.bind(secondaryMod .. " + Z", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(secondaryMod .. " + SHIFT + Z", hl.dsp.window.move({ workspace = "special:magic" }))
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up", hl.dsp.window.drag(),   { mouse = true })
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"))
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"))
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"))
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up"))
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"))
+hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + mouse:272",  hl.dsp.window.drag(),   { mouse = true })
+hl.bind(mainMod .. " + mouse:273",  hl.dsp.window.resize(), { mouse = true })
+hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd(ipc .. "volume-up"),       { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd(ipc .. "volume-down"),     { locked = true, repeating = true })
+hl.bind("XF86AudioMute",         hl.dsp.exec_cmd(ipc .. "volume-mute"),     { locked = true })
+hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(ipc .. "brightness-up"),   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"), { locked = true, repeating = true })
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })

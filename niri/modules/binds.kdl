@@ -4,7 +4,7 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
     Mod+D hotkey-overlay-title="Open Noctalia App Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+B hotkey-overlay-title="Open Browser: Zen Browser" { spawn "zen-browser"; }
-    Mod+E hotkey-overlay-title="Open File Browser: Nautilus" { spawn "nautilus"; }
+    Mod+E hotkey-overlay-title="Open File Browser: Luciole" { spawn "luciole"; }
     // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; } I'll do screen lock later (maybe)
 
     XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }

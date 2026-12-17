@@ -12,7 +12,7 @@ hl.config({
             inactive_border = colors.inactive,
         },
         resize_on_border = false,
-        allow_tearing = false,
+        allow_tearing = true,
         layout = "scrolling",
     },
 
@@ -36,6 +36,9 @@ hl.config({
     },
     animations = {
         enabled = true,
+    },
+    render = {
+	direct_scanout = 2,
     },
 })
 hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
