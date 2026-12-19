@@ -13,7 +13,7 @@ WALLPAPER=""
 MENU_MODE=0
 CUSTOM_DIR=""
 
-mkdir -p "$ALL_WP_DIR"
+mkdir -p "$ALL_WP_DIR" "$CACHE_DIR"
 
 while getopts "i:d:lmh" opt; do
     case $opt in
@@ -43,7 +43,7 @@ while getopts "i:d:lmh" opt; do
     esac
 done
 
-shift $((OPTIND -1))
+shift $((OPTIND - 1))
 
 CURRENT_THEME=""
 if [ -f "$CACHE_DIR/.current_theme" ]; then
@@ -66,27 +66,23 @@ select_wallpaper() {
     local options=""
     local selection=""
 
-    options=$(find -L "$current_dir" -maxdepth 1 -type f -o -type l | grep -iE '\.(jpg|jpeg|png|gif|webp)$' | awk -F/ '{print $NF}')
+    options=$(find -L "$current_dir" -mindepth 1 -maxdepth 1 -type f | grep -iE '\.(jpg|jpeg|png|gif|webp)$' | awk -F/ '{print $NF}' | sort)
 
     if [ -z "$options" ]; then
         echo -e "${YELLOW}No images found in $current_dir${NC}" >&2
         return 1
     fi
 
-    if [ "$show_all" -eq 1 ]; then
-        options="[+] Show all wallpapers\n$options"
-    fi
-
     if [ "$MENU_MODE" -eq 1 ]; then
         if command -v rofi >/dev/null 2>&1; then
-            selection=$((
+            selection=$( {
                 if [ "$show_all" -eq 1 ]; then
                     printf "[+] Show all wallpapers\0icon\037folder\n"
                 fi
-                find -L "$current_dir" -maxdepth 1 -type f -o -type l | grep -iE '\.(jpg|jpeg|png|gif|webp)$' | while read -r file; do
+                find -L "$current_dir" -mindepth 1 -maxdepth 1 -type f | grep -iE '\.(jpg|jpeg|png|gif|webp)$' | sort | while IFS= read -r file; do
                     printf "%s\0icon\037%s\n" "$(basename "$file")" "$file"
                 done
-            ) | rofi -dmenu -i -p "Select Wallpaper:" -theme ~/.config/rofi/extra-layouts/wallpaper-selector.rasi)
+            } | rofi -dmenu -i -p "Select Wallpaper:" -theme "$CONF_DIR/rofi/extra-layouts/wallpaper-selector.rasi" )
         else
             echo -e "${YELLOW}Error: Rofi not found.${NC}" >&2
             exit 1
