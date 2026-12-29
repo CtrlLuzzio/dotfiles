@@ -1,58 +1,105 @@
-// Zed settings
-//
-// For information on how to configure Zed, see the Zed
-// documentation: https://zed.dev/docs/configuring-zed
-//
-// To see all of Zed's default settings without changing your
-// custom settings, run `zed: open default settings` from the
-// command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "use_podman": true,
+  "dev_container_use_buildkit": false,
   "format_on_save": "off",
   "completions": {
-    "lsp_fetch_timeout_ms": 500,
+    "lsp_fetch_timeout_ms": 500
   },
   "show_completions_on_input": true,
   "cli_default_open_behavior": "new_window",
   "project_panel": {
-    "dock": "left",
+    "dock": "left"
+  },
+  "theme": {
+    "mode": "dark",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha"
   },
   "icon_theme": {
     "mode": "dark",
     "light": "Catppuccin Latte",
-    "dark": "Catppuccin Mocha",
+    "dark": "Catppuccin Mocha"
   },
   "telemetry": {
     "diagnostics": true,
-    "metrics": false,
+    "metrics": false
   },
   "session": {
-    "trust_all_worktrees": true,
+    "trust_all_worktrees": true
   },
   "ui_font_size": 16,
   "buffer_font_size": 12.5,
-  "theme": {
-    "mode": "dark",
-    "light": "Catppuccin Latte",
-    "dark": "Catppuccin Mocha",
-  },
   "buffer_font_features": {
-    "calt": false,
+    "calt": false
+  },
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "auto_install_extensions": {
+    "astro": true,
+    "catppuccin": true,
+    "catppuccin-icons": true,
+    "csv": true,
+    "dockerfile": true,
+    "emmet": true,
+    "env": true,
+    "git-firefly": true,
+    "gitignore-templates": true,
+    "html": true,
+    "ini": true,
+    "jinja2": true,
+    "lua": true,
+    "path-server-lsp": true,
+    "python-autodoc-lsp": true,
+    "sql": true,
+    "toml": true,
+    "xml": true
+  },
+  "indent_guides": {
+    "enabled": true,
+    "coloring": "indent_aware"
   },
   "languages": {
     "Python": {
-      "language_servers": ["basedpyright", "ty", "ruff"],
+      "language_servers": [
+        "basedpyright",
+        "ruff",
+        "python-autodoc-lsp",
+        "!ty",
+        "!pyrefly",
+        "!pyright",
+        "!pylsp",
+        "..."
+      ],
       "semantic_tokens": "combined",
+      "preferred_line_length": 88,
+      "wrap_guides": [72, 88],
+      "code_actions_on_format": {
+        "source.organizeImports.ruff": true
+      },
+      "formatter": {
+        "language_server": {
+          "name": "ruff"
+        }
+      }
     },
     "JavaScript": {
-      "language_servers": ["typescript-language-server", "prettier"],
+      "language_servers": ["typescript-language-server", "!vtsls", "..."],
+      "formatter": "auto"
     },
+    "TypeScript": {
+      "language_servers": ["typescript-language-server", "!vtsls", "..."],
+      "formatter": "auto"
+    },
+    "TSX": {
+      "language_servers": ["typescript-language-server", "!vtsls", "..."],
+      "formatter": "auto"
+    }
   },
   "global_lsp_settings": {
     "semantic_token_rules": [
       {
         "token_type": "parameter",
-        "style": ["variable.parameter", "variable"],
-      },
-    ],
-  },
+        "style": ["variable.parameter", "variable"]
+      }
+    ]
+  }
 }
